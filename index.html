@@ -6,23 +6,25 @@
   <title>نظم — قصائد المناسبات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --g1: #0a522c;
-      --g2: #146b3c;
+      --g1: #0b4f2b;
+      --g2: #12693b;
       --gold: #c7a249;
       --gold2: #f4e6b6;
-      --bg: #f4f2ea;
-      --line: #d4cebe;
-      --ink: #161616;
+      --bg: #f6f3ea;
+      --card: #fffdf8;
+      --line: #d6cfb8;
+      --ink: #1a1a1a;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Amiri", "Traditional Arabic", Tahoma, Arial, sans-serif;
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
+      font-size: 13px;
     }
 
     /* بوابة الدخول */
@@ -30,72 +32,84 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(135deg, #06381d, var(--g1));
+      background: linear-gradient(135deg, #06351c, var(--g1));
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
     .gate-box {
-      width: min(390px, 100%);
+      width: min(370px, 100%);
       background: #fff;
       border: 3px solid var(--gold);
       border-radius: 14px;
-      padding: 24px 22px;
+      padding: 24px 20px;
       display: grid;
-      gap: 12px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.35);
+      gap: 11px;
+      box-shadow: 0 20px 46px rgba(0,0,0,0.38);
     }
-    .gate-box h2 { margin: 0; text-align: center; color: var(--g1); font-family: "Aref Ruqaa", serif; font-size: 32px; }
-    .gate-box p { margin: 0; text-align: center; color: #555; font-size: 15px; }
-    .gate-box input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 17px; }
-    .gate-box button { padding: 11px; border: none; border-radius: 8px; background: var(--g1); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
-    .gate-err { color: #b91c1c; text-align: center; min-height: 20px; font-size: 14px; }
+    .gate-box h2 { margin: 0; text-align: center; color: var(--g1); font-family: "Aref Ruqaa", serif; font-size: 36px; line-height: 1; }
+    .gate-box p { margin: 0; text-align: center; color: #555; font-size: 13px; }
+    .gate-box input { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; }
+    .gate-box button { padding: 10px; border: none; border-radius: 8px; background: var(--g1); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .gate-err { color: #b91c1c; text-align: center; min-height: 18px; font-size: 12px; }
 
     #app { display: none; }
 
-    /* الشريط الزخرفي والترويسة */
+    /* الشريط الزخرفي الهندسي */
     .strip {
-      height: 14px;
-      background: repeating-linear-gradient(90deg, #0a522c 0 14px, #c7a249 14px 18px, #1a7a47 18px 32px, #c7a249 32px 36px);
+      height: 16px;
+      background-color: #0b4f2b;
+      background-image:
+        linear-gradient(135deg, rgba(199,162,73,0.45) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(199,162,73,0.45) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(199,162,73,0.45) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(199,162,73,0.45) 25%, #0b4f2b 25%);
+      background-position: 8px 0, 8px 0, 0 0, 0 0;
+      background-size: 16px 16px;
+      border-bottom: 1px solid var(--gold);
     }
+
+    /* الترويسة */
     .masthead {
-      background: linear-gradient(180deg, #126639, #084022);
+      background: linear-gradient(180deg, #136a3c 0%, #093e22 100%);
       color: #fff;
       border-bottom: 3px solid var(--gold);
-      padding: 8px 18px;
+      padding: 6px 16px;
       display: grid;
-      grid-template-columns: 270px 1fr 230px;
+      grid-template-columns: 270px 1fr 250px;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-height: 104px;
     }
     @media (max-width: 900px) {
-      .masthead { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .masthead { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 10px; }
     }
     .right-brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       justify-content: flex-start;
     }
     .nazm-emblem {
+      position: relative;
       font-family: "Aref Ruqaa", serif;
-      font-size: 38px;
+      font-size: 46px;
       line-height: 1;
       color: var(--gold2);
       border: 2px solid var(--gold);
-      border-radius: 14px;
-      padding: 4px 20px;
-      background: rgba(0,0,0,0.22);
-      box-shadow: inset 0 0 0 2px rgba(244,230,182,0.25);
+      border-radius: 18px;
+      padding: 4px 26px 10px;
+      background: radial-gradient(circle, rgba(244,230,182,0.14), rgba(0,0,0,0.22));
+      box-shadow: inset 0 0 0 2px rgba(244,230,182,0.2), 0 4px 10px rgba(0,0,0,0.22);
     }
     .user-chip {
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(244,230,182,0.55);
+      border: 1px solid rgba(244,230,182,0.5);
       color: #fff;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 14px;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -105,7 +119,7 @@
       border: none;
       color: var(--gold2);
       font: inherit;
-      font-size: 12px;
+      font-size: 11px;
       cursor: pointer;
       text-decoration: underline;
     }
@@ -113,103 +127,146 @@
     .center-title h1 {
       margin: 0;
       font-family: "Aref Ruqaa", serif;
-      font-size: 38px;
-      line-height: 1.1;
+      font-size: 44px;
+      line-height: 1.05;
       color: var(--gold2);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.35);
     }
-    .center-title p { margin: 2px 0 0; font-size: 18px; color: #e5f3e9; }
+    .center-title p {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #eaf5ed;
+    }
     .left-mosque {
-      width: 225px;
-      height: 86px;
+      width: 245px;
+      height: 90px;
       overflow: hidden;
       justify-self: end;
-      border: 1px solid rgba(244,230,182,0.45);
-      background: #06381d;
+      border-radius: 4px;
+      background: #06351c;
     }
     .left-mosque img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* شريط التبويبات والتاريخ بسطر واحد */
+    /* شريط التبويبات والتاريخ */
     .subbar {
-      background: #fff;
+      background: #f9f6ee;
       border-bottom: 1px solid var(--line);
-      padding: 8px 18px;
+      padding: 6px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tabs { display: flex; gap: 4px; }
     .tab {
-      padding: 6px 14px;
+      padding: 5px 14px;
       border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #f5f3ec;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: #ebe6d7;
       font: inherit;
-      font-size: 17px;
+      font-size: 13px;
       font-weight: 700;
+      color: #3a3a3a;
       cursor: pointer;
     }
-    .tab.active { background: var(--g1); color: #fff; border-color: var(--g1); }
+    .tab.active {
+      background: #fff;
+      color: var(--g1);
+      border-top: 2px solid var(--g1);
+    }
     .date-bar {
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: nowrap;
-      font-size: 16px;
-      white-space: nowrap;
+      gap: 10px;
+      font-size: 12.5px;
+      flex-wrap: wrap;
     }
-    .pill-switch {
+    .hijri-pill {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 8px;
+      font-weight: 700;
+      color: #222;
+    }
+    .toggle-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #eef2ef;
-      padding: 3px 10px;
-      border-radius: 999px;
       cursor: pointer;
-      font-size: 15px;
+      font-weight: 600;
     }
+    .toggle-wrap input {
+      appearance: none;
+      width: 34px;
+      height: 18px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: .2s;
+    }
+    .toggle-wrap input::after {
+      content: "";
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2px; right: 2px;
+      transition: .2s;
+    }
+    .toggle-wrap input:checked { background: var(--g1); }
+    .toggle-wrap input:checked::after { right: 18px; }
 
-    /* التخطيط: القصائد يسار (أوسع) والإعدادات يمين */
+    /* المحتوى الرئيسي */
     .layout {
-      max-width: 1280px;
-      margin: 14px auto;
-      padding: 0 14px 74px;
+      max-width: 1320px;
+      margin: 12px auto;
+      padding: 0 14px 66px;
       display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 14px;
+      grid-template-columns: 1fr 250px;
+      gap: 12px;
       align-items: start;
     }
-    @media (max-width: 960px) {
-      .layout { grid-template-columns: 1fr; }
-      .date-bar { flex-wrap: wrap; white-space: normal; }
-    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
     .box {
-      background: #fff;
+      background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 8px;
+      padding: 12px;
     }
     .box-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid #e6e0ce;
       padding-bottom: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .box-head h3 { margin: 0; color: var(--g1); font-size: 21px; }
-    .controls-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; }
-    .controls-inline select { width: auto; padding: 4px 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
-
-    .poems { display: grid; gap: 10px; }
-    .poem-card {
+    .box-head h3 { margin: 0; color: var(--g1); font-size: 15px; font-weight: 700; }
+    .inline-ctrl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
+    .inline-ctrl select {
+      width: auto;
+      padding: 3px 6px;
+      font: inherit;
+      font-size: 12px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 14px;
-      background: #fcfbf7;
+      border-radius: 5px;
+      background: #fff;
+    }
+
+    .poems { display: grid; gap: 8px; }
+    .poem-card {
+      border: 1px solid #ded7c3;
+      border-radius: 7px;
+      padding: 9px 12px;
+      background: #f9f6ec;
     }
     .poem-meta {
       display: flex;
@@ -217,58 +274,72 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
-      font-size: 16px;
+      margin-bottom: 5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--g1);
     }
     .poem-text {
-      font-size: 22px;
-      line-height: 1.75;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 21px;
+      line-height: 1.7;
       white-space: pre-wrap;
       text-align: center;
       color: #000;
     }
-    .poem-empty { font-size: 17px; color: #888; text-align: right; border-right: 3px solid var(--gold); padding-right: 10px; }
+    .poem-empty {
+      font-size: 13px;
+      color: #888;
+      border-right: 3px solid var(--gold);
+      padding-right: 8px;
+    }
 
-    .field { display: grid; gap: 4px; margin-bottom: 10px; font-size: 16px; }
-    .field input, .field select, textarea {
+    /* لوحة الإعدادات الجانبية المضغوطة */
+    .side .field { display: grid; gap: 3px; margin-bottom: 8px; font-size: 12px; }
+    .side .field label { font-weight: 700; color: #333; }
+    .side input, .side select {
       width: 100%;
-      padding: 6px 9px;
+      padding: 4px 7px;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: 5px;
       font: inherit;
-      font-size: 17px;
+      font-size: 12px;
       background: #fff;
     }
+
     .btn {
-      padding: 5px 12px;
+      padding: 4px 10px;
       border: 1px solid var(--line);
-      border-radius: 6px;
+      border-radius: 5px;
       background: #fff;
       font: inherit;
-      font-size: 16px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
     .btn.pri { background: var(--g1); color: #fff; border-color: var(--g1); }
+    .btn.word { background: #1e6b52; color: #fff; border-color: #1e6b52; }
+    .btn.pdf { background: #b43c3c; color: #fff; border-color: #b43c3c; }
     .btn.del { color: #9b1c1c; background: #fff5f5; border-color: #ecc; }
 
     /* الشريط السفلي */
     .footer {
       position: fixed;
       left: 0; right: 0; bottom: 0;
-      background: #fff;
+      background: #f5f2e8;
       border-top: 2px solid var(--gold);
-      padding: 8px 18px;
+      padding: 7px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       z-index: 30;
+      font-size: 12px;
+      color: #444;
     }
     .footer-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .footer-btns .btn { padding: 6px 14px; font-size: 12.5px; border-radius: 6px; }
 
     /* النوافذ */
     .modal {
@@ -292,7 +363,15 @@
       display: grid;
       gap: 10px;
     }
-    .sheet { background: #fff; color: #000; border: 1px solid #bbb; padding: 0.5cm; min-height: 420px; }
+    .modal-card textarea, .modal-card select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 20px;
+    }
+    .sheet { background: #fff; color: #000; border: 1px solid #bbb; padding: 0.5cm; min-height: 420px; font-family: "Amiri", "Traditional Arabic", serif; }
     .verse { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
     .stagger-2 { padding-right: 48px; }
     .abudhiya { text-align: center; font-weight: 700; }
@@ -347,7 +426,7 @@
       </div>
       <div class="date-bar">
         <span id="dateTxt"></span>
-        <label class="pill-switch"><input id="showDate" type="checkbox" checked /> إظهار تاريخ المناسبة</label>
+        <label class="toggle-wrap"><input id="showDate" type="checkbox" checked /> إظهار تاريخ المناسبة</label>
       </div>
     </nav>
 
@@ -355,9 +434,9 @@
       <section class="box" id="poemsBox">
         <div class="box-head">
           <h3 id="secTitle">قسم المقدمة — إدخال القصائد</h3>
-          <div class="controls-inline">
+          <div class="inline-ctrl">
             <label>عدد القصائد: <select id="countSel"></select></label>
-            <label>الفواصل الزخرفية:
+            <label>الفواصل:
               <select id="sepTop">
                 <option value="none">بدون فاصل</option>
                 <option value="orn" selected>فواصل زخرفية</option>
@@ -370,24 +449,24 @@
         <div class="poems" id="poemsWrap"></div>
       </section>
 
-      <aside class="box" id="sideSettings">
+      <aside class="box side" id="sideSettings">
         <div class="box-head"><h3>إعدادات المستند والطباعة</h3></div>
         <div class="field"><label>حجم الورق</label><select id="paperSize"><option value="A5">A5 (عمودي)</option><option value="A4">A4 (عمودي)</option><option value="24x34">24×34 سم</option></select></div>
         <div class="field"><label>نوع الخط</label><select id="fontFam"><option value="'Amiri', 'Traditional Arabic', serif">أضواء السلف</option><option value="Tahoma, Arial, sans-serif">Tahoma</option><option value="'Times New Roman', serif">Times New Roman</option></select></div>
         <div class="field"><label>حجم الخط العام</label><input id="fontSz" type="number" value="32" min="14" max="44" /></div>
-        <div class="field"><label>المسافة بين الأبيات</label><input id="gapPt" type="number" value="2" min="0" max="24" /></div>
-        <div class="field"><label>الهوامش</label><input id="marginCm" type="number" step="0.1" value="0.5" min="0.2" max="3" /></div>
+        <div class="field"><label>المسافة بين الأبيات (pt)</label><input id="gapPt" type="number" value="2" min="0" max="24" /></div>
+        <div class="field"><label>الهوامش (سم)</label><input id="marginCm" type="number" step="0.1" value="0.5" min="0.2" max="3" /></div>
         <div class="field"><label>اليوم</label><input id="dayInp" type="text" value="الجمعة" /></div>
         <div class="field"><label>التاريخ الهجري</label><input id="hijriInp" type="text" value="13 رجب 1447 هـ" /></div>
       </aside>
     </main>
 
     <footer class="footer">
-      <span id="statusMsg">تصدير مباشر فقط (بدون خزن أو أرشيف)</span>
+      <span>جاهز | تصدير مباشر (بدون خزن أو أرشيف)</span>
       <div class="footer-btns">
         <button class="btn pri" id="prevBtn" type="button">معاينة القصائد</button>
-        <button class="btn" id="pdfBtn" type="button">تصدير ملف PDF</button>
-        <button class="btn" id="wordBtn" type="button">تصدير ملف Word</button>
+        <button class="btn word" id="wordBtn" type="button">تصدير ملف Word</button>
+        <button class="btn pdf" id="pdfBtn" type="button">تصدير ملف PDF</button>
       </div>
     </footer>
   </div>
@@ -395,13 +474,13 @@
   <!-- نافذة تعديل القصيدة -->
   <div class="modal" id="editModal">
     <div class="modal-card" style="width:min(680px,100%);">
-      <h3 style="margin:0;color:var(--g1);">تعديل القصيدة</h3>
-      <select id="editStyle">
+      <h3 style="margin:0;color:var(--g1);font-size:16px;">تعديل القصيدة</h3>
+      <select id="editStyle" style="font-family:inherit;font-size:14px;">
         <option value="vertical">عمودي (صدر وعجز — افصل بـ *)</option>
         <option value="staggered">متدرج</option>
         <option value="abudhiya">أبوذية</option>
       </select>
-      <textarea id="editText" rows="10" placeholder="اكتب الأبيات هنا..."></textarea>
+      <textarea id="editText" rows="9" placeholder="اكتب الأبيات هنا..."></textarea>
       <div style="display:flex;justify-content:space-between;gap:8px;">
         <button class="btn del" id="clearEdit" type="button">مسح</button>
         <div style="display:flex;gap:8px;">
@@ -416,10 +495,10 @@
   <div class="modal" id="previewModal">
     <div class="modal-card">
       <div class="modal-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;color:var(--g1);">معاينة الصفحة</h3>
+        <h3 style="margin:0;color:var(--g1);font-size:16px;">معاينة الصفحة</h3>
         <div style="display:flex;gap:8px;">
-          <button class="btn pri" id="printPrev" type="button">PDF / طباعة</button>
-          <button class="btn" id="wordPrev" type="button">Word</button>
+          <button class="btn pdf" id="printPrev" type="button">PDF / طباعة</button>
+          <button class="btn word" id="wordPrev" type="button">Word</button>
           <button class="btn" id="closePrev" type="button">إغلاق</button>
         </div>
       </div>
@@ -477,7 +556,9 @@
     }
 
     function updateDate() {
-      $("dateTxt").textContent = state.showDate ? `بسمه تعالى | اليوم: ${state.day} | التاريخ الهجري: ${state.hijri}` : "التاريخ مخفي";
+      $("dateTxt").innerHTML = state.showDate
+        ? `بسمه تعالى | اليوم: ${esc(state.day)} | التاريخ الهجري: <span class="hijri-pill">${esc(state.hijri)}</span>`
+        : "التاريخ مخفي";
     }
 
     function render() {
@@ -500,11 +581,15 @@
         const p = list[i];
         const card = document.createElement("div");
         card.className = "poem-card";
-        const typeLbl = p.style === "staggered" ? "متدرج" : p.style === "abudhiya" ? "أبوذية" : "عمودي (صدر وعجز)";
         card.innerHTML = `
           <div class="poem-meta">
-            <span>القصيدة ${i + 1} (حقل ${i + 1}) &nbsp; نوع التنسيق: ${typeLbl} &nbsp; حجم الخط: ${state.fontSz}</span>
-            <div style="display:flex;gap:6px;">
+            <span>القصيدة ${i + 1} (حقل ${i + 1})</span>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <select class="style-sel" data-style="${i}" style="padding:3px 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px;background:#fff;">
+                <option value="vertical" ${p.style === "vertical" ? "selected" : ""}>عمودي</option>
+                <option value="staggered" ${p.style === "staggered" ? "selected" : ""}>متدرج</option>
+                <option value="abudhiya" ${p.style === "abudhiya" ? "selected" : ""}>أبوذية</option>
+              </select>
               <button class="btn" data-e="${i}">تعديل</button>
               <button class="btn del" data-d="${i}">حذف</button>
             </div>
@@ -513,6 +598,7 @@
         `;
         wrap.appendChild(card);
       }
+      wrap.querySelectorAll("[data-style]").forEach((s) => s.onchange = () => { list[+s.dataset.style].style = s.value; });
       wrap.querySelectorAll("[data-e]").forEach((b) => b.onclick = () => openEdit(+b.dataset.e));
       wrap.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { list[+b.dataset.d].text = ""; render(); });
     }
