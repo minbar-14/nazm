@@ -4,31 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>نظم — قصائد المناسبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --g1: #0b4f2b;
-      --g2: #146c3c;
-      --gold: #c8a24a;
-      --gold2: #f4e6b8;
-      --bg: #f7f5ee;
-      --card: #ffffff;
-      --line: #d6d0be;
-      --ink: #141414;
+      --g1: #0a522c;
+      --g2: #146b3c;
+      --gold: #c7a249;
+      --gold2: #f4e6b6;
+      --bg: #f4f2ea;
+      --line: #d4cebe;
+      --ink: #161616;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Traditional Arabic", "Amiri", Tahoma, Arial, sans-serif;
+      font-family: "Amiri", "Traditional Arabic", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
     }
 
-    /* شاشة الدخول الإلزامية */
+    /* بوابة الدخول */
     #gate {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(135deg, #07381f, var(--g1));
+      background: linear-gradient(135deg, #06381d, var(--g1));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -40,223 +42,212 @@
       border: 3px solid var(--gold);
       border-radius: 14px;
       padding: 24px 22px;
-      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
       display: grid;
       gap: 12px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.35);
     }
-    .gate-box h2 {
-      margin: 0;
-      text-align: center;
-      color: var(--g1);
-      font-size: 26px;
-    }
-    .gate-box p {
-      margin: 0 0 6px;
-      text-align: center;
-      color: #555;
-      font-size: 14px;
-    }
-    .gate-box input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font: inherit;
-      font-size: 16px;
-    }
-    .gate-box button {
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: var(--g1);
-      color: #fff;
-      font: inherit;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .gate-err { color: #b91c1c; font-size: 14px; min-height: 20px; text-align: center; }
+    .gate-box h2 { margin: 0; text-align: center; color: var(--g1); font-family: "Aref Ruqaa", serif; font-size: 32px; }
+    .gate-box p { margin: 0; text-align: center; color: #555; font-size: 15px; }
+    .gate-box input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 17px; }
+    .gate-box button { padding: 11px; border: none; border-radius: 8px; background: var(--g1); color: #fff; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+    .gate-err { color: #b91c1c; text-align: center; min-height: 20px; font-size: 14px; }
 
     #app { display: none; }
 
     /* الشريط الزخرفي والترويسة */
-    .pattern-strip {
+    .strip {
       height: 14px;
-      background: repeating-linear-gradient(
-        90deg,
-        #0b4f2b 0 14px,
-        #c8a24a 14px 18px,
-        #197845 18px 32px,
-        #c8a24a 32px 36px
-      );
+      background: repeating-linear-gradient(90deg, #0a522c 0 14px, #c7a249 14px 18px, #1a7a47 18px 32px, #c7a249 32px 36px);
     }
     .masthead {
-      background: linear-gradient(180deg, #126337, #094224);
+      background: linear-gradient(180deg, #126639, #084022);
       color: #fff;
       border-bottom: 3px solid var(--gold);
-      padding: 10px 18px;
+      padding: 8px 18px;
       display: grid;
-      grid-template-columns: 230px 1fr 220px;
+      grid-template-columns: 270px 1fr 230px;
       align-items: center;
       gap: 14px;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .masthead { grid-template-columns: 1fr; text-align: center; justify-items: center; }
     }
-    .brand-right {
+    .right-brand {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
       gap: 10px;
+      justify-content: flex-start;
     }
-    .nazm-logo {
-      font-size: 36px;
-      font-weight: 900;
+    .nazm-emblem {
+      font-family: "Aref Ruqaa", serif;
+      font-size: 38px;
+      line-height: 1;
       color: var(--gold2);
       border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 2px 22px;
-      background: rgba(0,0,0,0.18);
-      line-height: 1.15;
+      border-radius: 14px;
+      padding: 4px 20px;
+      background: rgba(0,0,0,0.22);
+      box-shadow: inset 0 0 0 2px rgba(244,230,182,0.25);
     }
-    .logout-mini {
-      background: rgba(255,255,255,0.14);
+    .user-chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(244,230,182,0.55);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 8px;
-      padding: 5px 10px;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .title-center { text-align: center; }
-    .title-center h1 {
-      margin: 0;
-      font-size: 34px;
+    .user-chip button {
+      background: none;
+      border: none;
       color: var(--gold2);
-      line-height: 1.15;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
     }
-    .title-center p {
-      margin: 2px 0 0;
-      font-size: 17px;
-      color: #e6f4ea;
+    .center-title { text-align: center; }
+    .center-title h1 {
+      margin: 0;
+      font-family: "Aref Ruqaa", serif;
+      font-size: 38px;
+      line-height: 1.1;
+      color: var(--gold2);
     }
-    .mosque-box {
-      width: 220px;
+    .center-title p { margin: 2px 0 0; font-size: 18px; color: #e5f3e9; }
+    .left-mosque {
+      width: 225px;
       height: 86px;
       overflow: hidden;
       justify-self: end;
-      background: #07381f;
+      border: 1px solid rgba(244,230,182,0.45);
+      background: #06381d;
     }
-    .mosque-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
+    .left-mosque img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* شريط الأقسام والتاريخ */
+    /* شريط التبويبات والتاريخ بسطر واحد */
     .subbar {
       background: #fff;
       border-bottom: 1px solid var(--line);
       padding: 8px 18px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
-    .tabs { display: flex; gap: 6px; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab {
-      padding: 6px 16px;
+      padding: 6px 14px;
       border: 1px solid var(--line);
       border-radius: 6px;
       background: #f5f3ec;
       font: inherit;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
     }
     .tab.active { background: var(--g1); color: #fff; border-color: var(--g1); }
-    .date-info { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; }
+    .date-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    .pill-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef2ef;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 15px;
+    }
 
-    /* المحتوى */
+    /* التخطيط: القصائد يسار (أوسع) والإعدادات يمين */
     .layout {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 14px auto;
-      padding: 0 14px 76px;
+      padding: 0 14px 74px;
       display: grid;
-      grid-template-columns: 1fr 290px;
+      grid-template-columns: 1fr 270px;
       gap: 14px;
       align-items: start;
     }
-    @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
-    .card {
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .date-bar { flex-wrap: wrap; white-space: normal; }
+    }
+    .box {
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 10px;
       padding: 14px;
     }
-    .card h3 {
-      margin: 0 0 10px;
-      color: var(--g1);
-      font-size: 19px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 6px;
-    }
-    .toolbar {
+    .box-head {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
       margin-bottom: 12px;
     }
+    .box-head h3 { margin: 0; color: var(--g1); font-size: 21px; }
+    .controls-inline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; }
+    .controls-inline select { width: auto; padding: 4px 8px; font: inherit; border: 1px solid var(--line); border-radius: 6px; }
+
     .poems { display: grid; gap: 10px; }
-    .poem-item {
+    .poem-card {
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       background: #fcfbf7;
     }
-    .poem-top {
+    .poem-meta {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 6px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--g1);
     }
-    .poem-preview {
-      font-size: 19px;
-      line-height: 1.8;
+    .poem-text {
+      font-size: 22px;
+      line-height: 1.75;
       white-space: pre-wrap;
-      border-right: 3px solid var(--gold);
-      padding-right: 10px;
-      max-height: 82px;
-      overflow: hidden;
+      text-align: center;
+      color: #000;
     }
-    .field { display: grid; gap: 4px; margin-bottom: 10px; font-size: 15px; }
-    input, select, textarea {
+    .poem-empty { font-size: 17px; color: #888; text-align: right; border-right: 3px solid var(--gold); padding-right: 10px; }
+
+    .field { display: grid; gap: 4px; margin-bottom: 10px; font-size: 16px; }
+    .field input, .field select, textarea {
       width: 100%;
-      padding: 7px 9px;
+      padding: 6px 9px;
       border: 1px solid var(--line);
       border-radius: 6px;
       font: inherit;
-      font-size: 16px;
+      font-size: 17px;
       background: #fff;
     }
     .btn {
-      padding: 6px 12px;
+      padding: 5px 12px;
       border: 1px solid var(--line);
       border-radius: 6px;
       background: #fff;
       font: inherit;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -264,34 +255,35 @@
     .btn.del { color: #9b1c1c; background: #fff5f5; border-color: #ecc; }
 
     /* الشريط السفلي */
-    .bottombar {
+    .footer {
       position: fixed;
       left: 0; right: 0; bottom: 0;
       background: #fff;
       border-top: 2px solid var(--gold);
       padding: 8px 18px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       z-index: 30;
     }
+    .footer-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* النوافذ */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.52);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
-      z-index: 60;
+      z-index: 70;
     }
     .modal.open { display: flex; }
-    .modal-box {
-      width: min(860px, 100%);
+    .modal-card {
+      width: min(880px, 100%);
       max-height: 92vh;
       overflow: auto;
       background: #fff;
@@ -300,21 +292,15 @@
       display: grid;
       gap: 10px;
     }
-    .sheet {
-      background: #fff;
-      color: #000;
-      border: 1px solid #bbb;
-      padding: 0.5cm;
-      min-height: 400px;
-    }
+    .sheet { background: #fff; color: #000; border: 1px solid #bbb; padding: 0.5cm; min-height: 420px; }
     .verse { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
-    .stagger-2 { padding-right: 44px; }
+    .stagger-2 { padding-right: 48px; }
     .abudhiya { text-align: center; font-weight: 700; }
 
     @media print {
-      #gate, #app, .modal-head { display: none !important; }
+      #gate, #app, .modal-bar { display: none !important; }
       #previewModal { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
-      .modal-box { box-shadow: none !important; max-height: none !important; padding: 0 !important; width: 100% !important; }
+      .modal-card { box-shadow: none !important; max-height: none !important; padding: 0 !important; width: 100% !important; }
       .sheet { border: none !important; }
     }
   </style>
@@ -326,8 +312,8 @@
     <form class="gate-box" id="loginForm">
       <h2>نَظْم</h2>
       <p>تسجيل الدخول — قصائد المناسبات</p>
-      <input id="uInput" type="text" placeholder="اسم المستخدم" autocomplete="username" required />
-      <input id="pInput" type="password" placeholder="كلمة المرور" autocomplete="current-password" required />
+      <input id="uInp" type="text" placeholder="اسم المستخدم" autocomplete="username" required />
+      <input id="pInp" type="password" placeholder="كلمة المرور" autocomplete="current-password" required />
       <div class="gate-err" id="gateErr"></div>
       <button type="submit">دخول</button>
     </form>
@@ -335,20 +321,20 @@
 
   <!-- التطبيق -->
   <div id="app">
-    <div class="pattern-strip"></div>
+    <div class="strip"></div>
     <header class="masthead">
-      <div class="brand-right">
-        <div class="nazm-logo">نَظْم</div>
-        <div>
-          <div id="whoText" style="font-size:14px;color:var(--gold2);font-weight:700;"></div>
-          <button class="logout-mini" id="logoutBtn" type="button">خروج</button>
+      <div class="right-brand">
+        <div class="nazm-emblem">نَظْم</div>
+        <div class="user-chip">
+          <span id="who">hassan</span>
+          <button id="logoutBtn" type="button">خروج</button>
         </div>
       </div>
-      <div class="title-center">
+      <div class="center-title">
         <h1>مسجد الموسوي الكبير</h1>
         <p>قصائد المناسبات</p>
       </div>
-      <div class="mosque-box">
+      <div class="left-mosque">
         <img src="mosque.png" alt="مسجد الموسوي الكبير" loading="eager" decoding="async" onerror="this.style.display='none'" />
       </div>
     </header>
@@ -357,55 +343,58 @@
       <div class="tabs">
         <button class="tab active" data-tab="intro">المقدمة (نشط)</button>
         <button class="tab" data-tab="outro">الخاتمة</button>
+        <button class="tab" data-tab="settings">الإعدادات</button>
       </div>
-      <div class="date-info">
-        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-          <input id="showDate" type="checkbox" checked /> إظهار تاريخ المناسبة
-        </label>
-        <span id="dateLine"></span>
+      <div class="date-bar">
+        <span id="dateTxt"></span>
+        <label class="pill-switch"><input id="showDate" type="checkbox" checked /> إظهار تاريخ المناسبة</label>
       </div>
     </nav>
 
     <main class="layout">
-      <section class="card">
-        <div class="toolbar">
-          <h3 id="secTitle" style="border:none;margin:0;padding:0;">قسم المقدمة — إدخال القصائد</h3>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button class="btn pri" id="addBtn" type="button">+ إضافة قصيدة</button>
-            <label>عدد القصائد:
-              <select id="countSel" style="width:auto;"></select>
+      <section class="box" id="poemsBox">
+        <div class="box-head">
+          <h3 id="secTitle">قسم المقدمة — إدخال القصائد</h3>
+          <div class="controls-inline">
+            <label>عدد القصائد: <select id="countSel"></select></label>
+            <label>الفواصل الزخرفية:
+              <select id="sepTop">
+                <option value="none">بدون فاصل</option>
+                <option value="orn" selected>فواصل زخرفية</option>
+                <option value="line">خط فاصل</option>
+              </select>
             </label>
+            <button class="btn pri" id="addBtn" type="button">+ إضافة قصيدة</button>
           </div>
         </div>
         <div class="poems" id="poemsWrap"></div>
       </section>
 
-      <aside class="card">
-        <h3>إعدادات المستند والطباعة</h3>
+      <aside class="box" id="sideSettings">
+        <div class="box-head"><h3>إعدادات المستند والطباعة</h3></div>
         <div class="field"><label>حجم الورق</label><select id="paperSize"><option value="A5">A5 (عمودي)</option><option value="A4">A4 (عمودي)</option><option value="24x34">24×34 سم</option></select></div>
-        <div class="field"><label>نوع الخط</label><select id="fontFam"><option value="'Traditional Arabic', 'Amiri', serif">أضواء السلف</option><option value="Tahoma, Arial, sans-serif">Tahoma</option><option value="'Times New Roman', serif">Times New Roman</option></select></div>
-        <div class="field"><label>حجم الخط العام</label><input id="fontSz" type="number" value="28" min="14" max="44" /></div>
-        <div class="field"><label>المسافة بين الأبيات (pt)</label><input id="gapPt" type="number" value="4" min="0" max="24" /></div>
-        <div class="field"><label>الهوامش (سم)</label><input id="marginCm" type="number" step="0.1" value="0.5" min="0.2" max="3" /></div>
-        <div class="field"><label>الفواصل</label><select id="sepStyle"><option value="orn">فواصل زخرفية</option><option value="line">خط فاصل</option><option value="none">بدون فاصل</option></select></div>
+        <div class="field"><label>نوع الخط</label><select id="fontFam"><option value="'Amiri', 'Traditional Arabic', serif">أضواء السلف</option><option value="Tahoma, Arial, sans-serif">Tahoma</option><option value="'Times New Roman', serif">Times New Roman</option></select></div>
+        <div class="field"><label>حجم الخط العام</label><input id="fontSz" type="number" value="32" min="14" max="44" /></div>
+        <div class="field"><label>المسافة بين الأبيات</label><input id="gapPt" type="number" value="2" min="0" max="24" /></div>
+        <div class="field"><label>الهوامش</label><input id="marginCm" type="number" step="0.1" value="0.5" min="0.2" max="3" /></div>
         <div class="field"><label>اليوم</label><input id="dayInp" type="text" value="الجمعة" /></div>
         <div class="field"><label>التاريخ الهجري</label><input id="hijriInp" type="text" value="13 رجب 1447 هـ" /></div>
       </aside>
     </main>
 
-    <footer class="bottombar">
-      <span>تصدير مباشر فقط (بدون أرشيف أو خزن)</span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <footer class="footer">
+      <span id="statusMsg">تصدير مباشر فقط (بدون خزن أو أرشيف)</span>
+      <div class="footer-btns">
         <button class="btn pri" id="prevBtn" type="button">معاينة القصائد</button>
-        <button class="btn" id="wordBtn" type="button">تصدير ملف Word</button>
         <button class="btn" id="pdfBtn" type="button">تصدير ملف PDF</button>
+        <button class="btn" id="wordBtn" type="button">تصدير ملف Word</button>
       </div>
     </footer>
   </div>
 
-  <!-- نافذة التعديل -->
+  <!-- نافذة تعديل القصيدة -->
   <div class="modal" id="editModal">
-    <div class="modal-box" style="width:min(680px,100%);">
+    <div class="modal-card" style="width:min(680px,100%);">
       <h3 style="margin:0;color:var(--g1);">تعديل القصيدة</h3>
       <select id="editStyle">
         <option value="vertical">عمودي (صدر وعجز — افصل بـ *)</option>
@@ -414,10 +403,10 @@
       </select>
       <textarea id="editText" rows="10" placeholder="اكتب الأبيات هنا..."></textarea>
       <div style="display:flex;justify-content:space-between;gap:8px;">
-        <button class="btn del" id="clearEditBtn" type="button">مسح</button>
+        <button class="btn del" id="clearEdit" type="button">مسح</button>
         <div style="display:flex;gap:8px;">
-          <button class="btn" id="cancelEditBtn" type="button">إلغاء</button>
-          <button class="btn pri" id="saveEditBtn" type="button">حفظ</button>
+          <button class="btn" id="cancelEdit" type="button">إلغاء</button>
+          <button class="btn pri" id="saveEdit" type="button">حفظ</button>
         </div>
       </div>
     </div>
@@ -425,13 +414,13 @@
 
   <!-- نافذة المعاينة -->
   <div class="modal" id="previewModal">
-    <div class="modal-box">
-      <div class="modal-head" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div class="modal-card">
+      <div class="modal-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h3 style="margin:0;color:var(--g1);">معاينة الصفحة</h3>
         <div style="display:flex;gap:8px;">
-          <button class="btn pri" id="printPrevBtn" type="button">PDF / طباعة</button>
-          <button class="btn" id="wordPrevBtn" type="button">Word</button>
-          <button class="btn" id="closePrevBtn" type="button">إغلاق</button>
+          <button class="btn pri" id="printPrev" type="button">PDF / طباعة</button>
+          <button class="btn" id="wordPrev" type="button">Word</button>
+          <button class="btn" id="closePrev" type="button">إغلاق</button>
         </div>
       </div>
       <div class="sheet" id="sheet" contenteditable="true"></div>
@@ -456,34 +445,29 @@
       outroCount: 5,
       intro: Array.from({ length: 10 }, () => ({ style: "vertical", text: "" })),
       outro: Array.from({ length: 10 }, () => ({ style: "vertical", text: "" })),
-      fontFam: "'Traditional Arabic', 'Amiri', serif",
-      fontSz: 28,
-      gapPt: 4,
+      fontFam: "'Amiri', 'Traditional Arabic', serif",
+      fontSz: 32,
+      gapPt: 2,
       marginCm: 0.5,
-      sepStyle: "orn"
+      sep: "orn"
     };
     let editIdx = 0;
-
     const $ = (id) => document.getElementById(id);
     const esc = (s) => (s || "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 
     $("loginForm").onsubmit = (e) => {
       e.preventDefault();
-      const u = btoa($("uInput").value.trim());
-      const p = btoa($("pInput").value.trim());
-      const found = USERS.find((x) => x.u === u && x.p === p);
+      const found = USERS.find((x) => x.u === btoa($("uInp").value.trim()) && x.p === btoa($("pInp").value.trim()));
       if (!found) { $("gateErr").textContent = "اسم المستخدم أو الرمز غير صحيح"; return; }
       $("gateErr").textContent = "";
-      $("whoText").textContent = "المستخدم: " + found.name;
+      $("who").textContent = found.name;
       $("gate").style.display = "none";
       $("app").style.display = "block";
       render();
     };
     $("logoutBtn").onclick = () => {
-      $("uInput").value = "";
-      $("pInput").value = "";
-      $("app").style.display = "none";
-      $("gate").style.display = "flex";
+      $("uInp").value = ""; $("pInp").value = "";
+      $("app").style.display = "none"; $("gate").style.display = "flex";
     };
 
     for (let i = 1; i <= 10; i++) {
@@ -493,37 +477,44 @@
     }
 
     function updateDate() {
-      $("dateLine").textContent = state.showDate ? `بسمه تعالى | اليوم: ${state.day} | التاريخ الهجري: ${state.hijri}` : "التاريخ مخفي";
+      $("dateTxt").textContent = state.showDate ? `بسمه تعالى | اليوم: ${state.day} | التاريخ الهجري: ${state.hijri}` : "التاريخ مخفي";
     }
 
     function render() {
+      updateDate();
+      const isSettings = state.tab === "settings";
+      $("poemsBox").style.display = isSettings ? "none" : "block";
+      $("sideSettings").style.order = isSettings ? "-1" : "0";
+      if (isSettings) return;
+
       const isIntro = state.tab === "intro";
       const list = isIntro ? state.intro : state.outro;
       const count = isIntro ? state.introCount : state.outroCount;
       $("secTitle").textContent = isIntro ? "قسم المقدمة — إدخال القصائد" : "قسم الخاتمة — إدخال القصائد";
       $("countSel").value = count;
-      updateDate();
+      $("sepTop").value = state.sep;
 
       const wrap = $("poemsWrap");
       wrap.innerHTML = "";
       for (let i = 0; i < count; i++) {
         const p = list[i];
-        const d = document.createElement("div");
-        d.className = "poem-item";
-        d.innerHTML = `
-          <div class="poem-top">
-            <span>القصيدة ${i + 1} (حقل ${i + 1}) — ${p.style === "staggered" ? "متدرج" : p.style === "abudhiya" ? "أبوذية" : "عمودي"}</span>
+        const card = document.createElement("div");
+        card.className = "poem-card";
+        const typeLbl = p.style === "staggered" ? "متدرج" : p.style === "abudhiya" ? "أبوذية" : "عمودي (صدر وعجز)";
+        card.innerHTML = `
+          <div class="poem-meta">
+            <span>القصيدة ${i + 1} (حقل ${i + 1}) &nbsp; نوع التنسيق: ${typeLbl} &nbsp; حجم الخط: ${state.fontSz}</span>
             <div style="display:flex;gap:6px;">
               <button class="btn" data-e="${i}">تعديل</button>
               <button class="btn del" data-d="${i}">حذف</button>
             </div>
           </div>
-          <div class="poem-preview">${p.text ? esc(p.text) : "<span style='color:#888;'>اضغط تعديل لإضافة القصيدة...</span>"}</div>
+          <div class="${p.text ? "poem-text" : "poem-empty"}">${p.text ? esc(p.text) : "اضغط تعديل لإضافة القصيدة..."}</div>
         `;
-        wrap.appendChild(d);
+        wrap.appendChild(card);
       }
-      wrap.querySelectorAll("[data-e]").forEach((b) => b.onclick = () => openEdit(Number(b.dataset.e)));
-      wrap.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { list[Number(b.dataset.d)].text = ""; render(); });
+      wrap.querySelectorAll("[data-e]").forEach((b) => b.onclick = () => openEdit(+b.dataset.e));
+      wrap.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { list[+b.dataset.d].text = ""; render(); });
     }
 
     function openEdit(i) {
@@ -538,24 +529,21 @@
       if (state.tab === "intro" && state.introCount < 10) { state.introCount++; render(); openEdit(state.introCount - 1); }
       else if (state.tab === "outro" && state.outroCount < 10) { state.outroCount++; render(); openEdit(state.outroCount - 1); }
     };
-    $("cancelEditBtn").onclick = () => $("editModal").classList.remove("open");
-    $("clearEditBtn").onclick = () => $("editText").value = "";
-    $("saveEditBtn").onclick = () => {
+    $("cancelEdit").onclick = () => $("editModal").classList.remove("open");
+    $("clearEdit").onclick = () => $("editText").value = "";
+    $("saveEdit").onclick = () => {
       const p = (state.tab === "intro" ? state.intro : state.outro)[editIdx];
-      p.style = $("editStyle").value;
-      p.text = $("editText").value;
-      $("editModal").classList.remove("open");
-      render();
+      p.style = $("editStyle").value; p.text = $("editText").value;
+      $("editModal").classList.remove("open"); render();
     };
 
     function buildDoc() {
-      const isIntro = state.tab === "intro";
+      const isIntro = state.tab !== "outro";
       const items = (isIntro ? state.intro : state.outro).slice(0, isIntro ? state.introCount : state.outroCount).filter((x) => x.text.trim());
-      const sep = state.sepStyle === "orn" ? "<div style='text-align:center;margin:10px 0;'>✦ ❖ ✦</div>" : state.sepStyle === "line" ? "<hr/>" : "";
+      const sep = state.sep === "orn" ? "<div style='text-align:center;margin:10px 0;'>✦ ❖ ✦</div>" : state.sep === "line" ? "<hr/>" : "";
       let html = state.showDate ? `<div style="text-align:center;font-weight:700;">بسمه تعالى</div><div style="text-align:center;margin-bottom:14px;">${esc(state.day)} — ${esc(state.hijri)}</div>` : "";
       items.forEach((p, idx) => {
-        const lines = p.text.split("\n").map((l) => l.trim()).filter(Boolean);
-        lines.forEach((l) => {
+        p.text.split("\n").map((l) => l.trim()).filter(Boolean).forEach((l) => {
           if (p.style === "vertical") {
             const [a, b] = l.split("*");
             html += `<div class="verse" style="margin-bottom:${state.gapPt}pt;"><span>${esc((a||"").trim())}</span><span>***</span><span>${esc((b||"").trim())}</span></div>`;
@@ -590,29 +578,32 @@
     }
 
     document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
-      document.querySelectorAll(".tab").forEach((x) => { x.classList.remove("active"); x.textContent = x.dataset.tab === "intro" ? "المقدمة" : "الخاتمة"; });
+      document.querySelectorAll(".tab").forEach((x) => {
+        x.classList.remove("active");
+        x.textContent = x.dataset.tab === "intro" ? "المقدمة" : x.dataset.tab === "outro" ? "الخاتمة" : "الإعدادات";
+      });
       t.classList.add("active");
-      t.textContent = t.dataset.tab === "intro" ? "المقدمة (نشط)" : "الخاتمة (نشط)";
+      if (t.dataset.tab !== "settings") t.textContent = (t.dataset.tab === "intro" ? "المقدمة" : "الخاتمة") + " (نشط)";
       state.tab = t.dataset.tab;
       render();
     });
 
     $("countSel").onchange = (e) => { if (state.tab === "intro") state.introCount = +e.target.value; else state.outroCount = +e.target.value; render(); };
+    $("sepTop").onchange = (e) => { state.sep = e.target.value; };
     $("showDate").onchange = (e) => { state.showDate = e.target.checked; updateDate(); };
     $("dayInp").oninput = (e) => { state.day = e.target.value; updateDate(); };
     $("hijriInp").oninput = (e) => { state.hijri = e.target.value; updateDate(); };
-    $("fontFam").onchange = (e) => state.fontFam = e.target.value;
-    $("fontSz").oninput = (e) => state.fontSz = +e.target.value || 28;
-    $("gapPt").oninput = (e) => state.gapPt = +e.target.value || 0;
-    $("marginCm").oninput = (e) => state.marginCm = +e.target.value || 0.5;
-    $("sepStyle").onchange = (e) => state.sepStyle = e.target.value;
+    $("fontFam").onchange = (e) => { state.fontFam = e.target.value; render(); };
+    $("fontSz").oninput = (e) => { state.fontSz = +e.target.value || 32; render(); };
+    $("gapPt").oninput = (e) => { state.gapPt = +e.target.value || 0; };
+    $("marginCm").oninput = (e) => { state.marginCm = +e.target.value || 0.5; };
 
     $("prevBtn").onclick = openPreview;
-    $("closePrevBtn").onclick = () => $("previewModal").classList.remove("open");
+    $("closePrev").onclick = () => $("previewModal").classList.remove("open");
     $("wordBtn").onclick = () => exportWord(buildDoc());
-    $("wordPrevBtn").onclick = () => exportWord($("sheet").innerHTML);
+    $("wordPrev").onclick = () => exportWord($("sheet").innerHTML);
     $("pdfBtn").onclick = () => { openPreview(); setTimeout(() => window.print(), 200); };
-    $("printPrevBtn").onclick = () => window.print();
+    $("printPrev").onclick = () => window.print();
   </script>
 </body>
 </html>
