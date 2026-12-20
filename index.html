@@ -87,14 +87,8 @@
     @media (max-width: 900px) {
       .masthead { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 10px; }
     }
-    .right-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      justify-content: flex-start;
-    }
+    .right-brand { display: flex; align-items: center; gap: 12px; justify-content: flex-start; }
     .nazm-emblem {
-      position: relative;
       font-family: "Aref Ruqaa", serif;
       font-size: 46px;
       line-height: 1;
@@ -134,12 +128,7 @@
       color: var(--gold2);
       text-shadow: 0 2px 6px rgba(0,0,0,0.35);
     }
-    .center-title p {
-      margin: 2px 0 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: #eaf5ed;
-    }
+    .center-title p { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #eaf5ed; }
     .left-mosque {
       width: 245px;
       height: 90px;
@@ -179,13 +168,7 @@
       color: var(--g1);
       border-top: 2px solid var(--g1);
     }
-    .top-tools {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-    }
+    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
     .hijri-pill {
       background: #fff;
       border: 1px solid var(--line);
@@ -223,13 +206,8 @@
     .toggle-wrap input:checked { background: var(--g1); }
     .toggle-wrap input:checked::after { right: 18px; }
 
-    /* المحتوى الرئيسي بعرض كامل */
-    .layout {
-      max-width: 1200px;
-      margin: 12px auto;
-      padding: 0 14px 68px;
-    }
-
+    /* المحتوى الرئيسي */
+    .layout { max-width: 1200px; margin: 12px auto; padding: 0 14px 68px; }
     .box {
       background: var(--card);
       border: 1px solid var(--line);
@@ -258,11 +236,12 @@
       background: #fff;
     }
 
+    /* بطاقات القصائد بارتفاع ثابت + لصق مباشر */
     .poems { display: grid; gap: 8px; }
     .poem-card {
       border: 1px solid #ded7c3;
       border-radius: 7px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       background: #f9f6ec;
     }
     .poem-meta {
@@ -271,24 +250,38 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-size: 12px;
       font-weight: 700;
       color: var(--g1);
     }
-    .poem-text {
+    .poem-quick {
+      width: 100%;
+      height: 62px;
+      min-height: 62px;
+      max-height: 62px;
+      overflow-y: auto;
+      resize: none;
+      border: 1px dashed #c7be9e;
+      border-radius: 6px;
+      background: #fffdf9;
+      padding: 6px 10px;
       font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 21px;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      text-align: center;
-      color: #000;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #111;
+      outline: none;
+      text-align: right;
     }
-    .poem-empty {
-      font-size: 13px;
-      color: #888;
-      border-right: 3px solid var(--gold);
-      padding-right: 8px;
+    .poem-quick:focus {
+      border-style: solid;
+      border-color: var(--g1);
+      background: #fff;
+    }
+    .poem-quick::placeholder {
+      color: #8a836f;
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      font-size: 12.5px;
     }
 
     /* الأزرار */
@@ -341,7 +334,7 @@
     }
     .modal.open { display: flex; }
     .modal-card {
-      width: min(880px, 100%);
+      width: min(900px, 100%);
       max-height: 92vh;
       overflow: auto;
       background: #fff;
@@ -352,7 +345,7 @@
       box-shadow: 0 18px 40px rgba(0,0,0,0.3);
     }
 
-    /* نافذة بيانات المناسبة بنفس ترتيب الصورة */
+    /* نافذة بيانات المناسبة */
     .occasion-banner {
       background: var(--burgundy);
       color: #fff;
@@ -378,16 +371,8 @@
     @media (max-width: 780px) {
       .occasion-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .occ-field {
-      display: grid;
-      gap: 6px;
-      text-align: center;
-    }
-    .occ-field label {
-      font-size: 14px;
-      font-weight: 700;
-      color: #111;
-    }
+    .occ-field { display: grid; gap: 6px; text-align: center; }
+    .occ-field label { font-size: 14px; font-weight: 700; color: #111; }
     .occ-field select,
     .occ-field input {
       width: 100%;
@@ -401,9 +386,6 @@
       text-align: center;
       color: #111;
       height: 42px;
-    }
-    .occ-field select {
-      cursor: pointer;
     }
 
     /* نافذة الإعدادات */
@@ -431,6 +413,36 @@
       background: #fff;
     }
 
+    /* خيارات الفواصل */
+    .sep-list { display: grid; gap: 7px; }
+    .sep-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffdf7;
+      border: 1px solid #d6c58b;
+      border-radius: 6px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    .sep-opt-right { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 120px; }
+    .sep-demo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 18px; }
+
+    /* الخط المزدوج: علوي ثخين + سفلي خفيف */
+    .double-line {
+      width: 100%;
+      max-width: 520px;
+      margin: 10px auto;
+      border-top: 3.5px solid #111;
+      border-bottom: 1px solid #111;
+      height: 7px;
+    }
+    .dots-line { text-align: center; letter-spacing: 3px; font-size: 16px; color: #111; margin: 10px 0; }
+    .orn-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px auto; max-width: 380px; color: #111; }
+    .orn-line::before, .orn-line::after { content: ""; flex: 1; height: 2px; background: #111; }
+    .stars-line { text-align: center; letter-spacing: 18px; font-size: 18px; color: #111; margin: 10px 0; }
+
     .modal-card textarea {
       width: 100%;
       padding: 8px;
@@ -439,16 +451,76 @@
       font-family: "Amiri", "Traditional Arabic", serif;
       font-size: 20px;
     }
-    .sheet { background: #fff; color: #000; border: 1px solid #bbb; padding: 0.5cm; min-height: 420px; font-family: "Amiri", "Traditional Arabic", serif; }
-    .verse { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; text-align: center; }
-    .stagger-2 { padding-right: 48px; }
-    .abudhiya { text-align: center; font-weight: 700; }
+
+    /* صفحة المعاينة القابلة للتعديل المباشر */
+    .preview-pages {
+      background: #e5e5e5;
+      padding: 16px;
+      border-radius: 8px;
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 21cm;
+      background: #fff;
+      color: #000;
+      border: 1px solid #bbb;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      padding: 0.7cm 1cm;
+      min-height: 20cm;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      position: relative;
+      outline: none;
+    }
+    .page-badge {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+    }
+    .doc-basmalah { text-align: center; font-weight: 700; font-size: 1.05em; margin-bottom: 2px; }
+    .doc-date { text-align: center; font-size: 0.8em; margin-bottom: 14px; }
+    .stagger-pair { margin-bottom: 6pt; }
+    .stagger-1 { text-align: right; line-height: 1.5; }
+    .stagger-2 { text-align: left; padding-left: 10px; line-height: 1.5; }
+    .vertical-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+      text-align: justify;
+      text-align-last: justify;
+      line-height: 1.55;
+    }
+    .vertical-row span { display: block; text-align: justify; text-align-last: justify; }
+    .abudhiya-block { text-align: center; font-size: 24px; line-height: 1.75; margin: 10px auto; }
+    .abudhiya-lock { text-align: center; font-weight: 700; margin-top: 6px; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fdf2d0;
+      border: 1px solid #e2c982;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .check-row input { width: 17px; height: 17px; cursor: pointer; }
 
     @media print {
       #gate, #app, .modal-bar { display: none !important; }
       #previewModal { display: block !important; position: static !important; background: #fff !important; padding: 0 !important; }
-      .modal-card { box-shadow: none !important; max-height: none !important; padding: 0 !important; width: 100% !important; }
-      .sheet { border: none !important; }
+      .modal-card { box-shadow: none !important; max-height: none !important; padding: 0 !important; width: 100% !important; background: #fff !important; }
+      .preview-pages { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+      .sheet { border: none !important; box-shadow: none !important; max-width: none !important; min-height: 0 !important; }
+      .page-break { page-break-before: always; break-before: page; }
     }
   </style>
 </head>
@@ -558,8 +630,9 @@
             </select>
           </div>
           <div class="occ-field">
-            <label for="occDay">اليوم</label>
-            <select id="occDay"></select>
+            <label for="occDay">اليوم (كتابة أو اختيار)</label>
+            <input id="occDay" type="text" list="hijriDaysList" value="٢٤" />
+            <datalist id="hijriDaysList"></datalist>
           </div>
           <div class="occ-field">
             <label for="occMonth">الشهر الهجري</label>
@@ -593,7 +666,7 @@
 
   <!-- نافذة الإعدادات -->
   <div class="modal" id="settingsModal">
-    <div class="modal-card" style="width:min(620px,100%);">
+    <div class="modal-card" style="width:min(680px,100%);">
       <h3 style="margin:0;color:#1e4b6b;font-size:16px;">إعدادات المستند والطباعة</h3>
       <div class="settings-grid">
         <div class="set-field">
@@ -614,25 +687,50 @@
         </div>
         <div class="set-field">
           <label for="fontSz">حجم الخط العام</label>
-          <input id="fontSz" type="number" value="32" min="14" max="44" />
+          <input id="fontSz" type="number" value="28" min="14" max="44" />
         </div>
         <div class="set-field">
           <label for="gapPt">المسافة بين الأبيات (pt)</label>
-          <input id="gapPt" type="number" value="2" min="0" max="24" />
+          <input id="gapPt" type="number" value="6" min="0" max="24" />
         </div>
         <div class="set-field">
           <label for="marginCm">الهوامش (سم)</label>
-          <input id="marginCm" type="number" step="0.1" value="0.5" min="0.2" max="3" />
+          <input id="marginCm" type="number" step="0.1" value="0.7" min="0.2" max="3" />
         </div>
-        <div class="set-field">
-          <label for="sepTop">الفواصل بين القصائد</label>
-          <select id="sepTop">
-            <option value="none">بدون فاصل</option>
-            <option value="orn" selected>فواصل زخرفية (✦ ❖ ✦)</option>
-            <option value="line">خط فاصل</option>
-          </select>
+        <div class="set-field" style="justify-content:end;">
+          <label class="check-row" for="showPageTag">
+            <input id="showPageTag" type="checkbox" checked />
+            إظهار م / خ بجانب رقم الصفحة
+          </label>
         </div>
       </div>
+
+      <div>
+        <div style="font-weight:700;margin-bottom:6px;color:#1e4b6b;">نوع الفاصل الداخلي (داخل نفس القصيدة):</div>
+        <div class="sep-list">
+          <label class="sep-opt">
+            <span class="sep-opt-right"><input type="radio" name="sepType" value="none" /> بدون فاصل</span>
+            <span class="sep-demo" style="color:#888;font-size:12px;">(يُلغى أي فاصل تلقائياً)</span>
+          </label>
+          <label class="sep-opt">
+            <span class="sep-opt-right"><input type="radio" name="sepType" value="line" /> فاصل خط</span>
+            <span class="sep-demo"><div class="double-line" style="margin:0;"></div></span>
+          </label>
+          <label class="sep-opt">
+            <span class="sep-opt-right"><input type="radio" name="sepType" value="dots" checked /> نقاط</span>
+            <span class="sep-demo"><span style="letter-spacing:3px;">••••••••••••••••</span></span>
+          </label>
+          <label class="sep-opt">
+            <span class="sep-opt-right"><input type="radio" name="sepType" value="orn" /> زخرفة إسلامية</span>
+            <span class="sep-demo"><div class="orn-line" style="width:100%;margin:0;">❖</div></span>
+          </label>
+          <label class="sep-opt">
+            <span class="sep-opt-right"><input type="radio" name="sepType" value="stars" /> نجوم</span>
+            <span class="sep-demo"><span style="letter-spacing:16px;">★ ★ ★</span></span>
+          </label>
+        </div>
+      </div>
+
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn" id="closeSettings" type="button">إغلاق</button>
         <button class="btn settings" id="saveSettings" type="button">حفظ الإعدادات</button>
@@ -645,11 +743,11 @@
     <div class="modal-card" style="width:min(680px,100%);">
       <h3 style="margin:0;color:var(--g1);font-size:16px;">تعديل القصيدة</h3>
       <select id="editStyle" style="font-family:inherit;font-size:14px;padding:7px;border:1px solid var(--line);border-radius:6px;">
-        <option value="vertical">عمودي (صدر وعجز — افصل بـ *)</option>
         <option value="staggered">متدرج</option>
+        <option value="vertical">عمودي</option>
         <option value="abudhiya">أبوذية</option>
       </select>
-      <textarea id="editText" rows="9" placeholder="اكتب الأبيات هنا..."></textarea>
+      <textarea id="editText" rows="10" placeholder="اكتب أو الصق الأبيات هنا..."></textarea>
       <div style="display:flex;justify-content:space-between;gap:8px;">
         <button class="btn del" id="clearEdit" type="button">مسح</button>
         <div style="display:flex;gap:8px;">
@@ -660,18 +758,18 @@
     </div>
   </div>
 
-  <!-- نافذة المعاينة -->
+  <!-- نافذة المعاينة القابلة للتعديل -->
   <div class="modal" id="previewModal">
-    <div class="modal-card">
+    <div class="modal-card" style="width:min(980px,100%);">
       <div class="modal-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <h3 style="margin:0;color:var(--g1);font-size:16px;">معاينة الصفحة</h3>
+        <h3 style="margin:0;color:var(--g1);font-size:16px;">معاينة الصفحة (قابلة للتعديل المباشر)</h3>
         <div style="display:flex;gap:8px;">
-          <button class="btn pdf" id="printPrev" type="button">PDF / طباعة</button>
-          <button class="btn word" id="wordPrev" type="button">Word</button>
+          <button class="btn pdf" id="printPrev" type="button">حفظ PDF / طباعة</button>
+          <button class="btn word" id="wordPrev" type="button">حفظ Word</button>
           <button class="btn" id="closePrev" type="button">إغلاق</button>
         </div>
       </div>
-      <div class="sheet" id="sheet" contenteditable="true"></div>
+      <div class="preview-pages" id="previewPages"></div>
     </div>
   </div>
 
@@ -687,6 +785,7 @@
     const state = {
       tab: "intro",
       showDate: true,
+      showPageTag: true,
       occType: "ليلة",
       occWeekday: "الجمعة",
       occDay: "٢٤",
@@ -694,33 +793,35 @@
       occYear: "١٤٤٨",
       introCount: 5,
       outroCount: 5,
-      intro: Array.from({ length: 10 }, () => ({ style: "vertical", text: "" })),
-      outro: Array.from({ length: 10 }, () => ({ style: "vertical", text: "" })),
+      intro: Array.from({ length: 10 }, () => ({ style: "staggered", text: "" })),
+      outro: Array.from({ length: 10 }, () => ({ style: "staggered", text: "" })),
       paperSize: "A5",
       fontFam: "'Amiri', 'Traditional Arabic', serif",
-      fontSz: 32,
-      gapPt: 2,
-      marginCm: 0.5,
-      sep: "orn"
+      fontSz: 28,
+      gapPt: 6,
+      marginCm: 0.7,
+      sep: "dots"
     };
+
     let editIdx = 0;
     const $ = (id) => document.getElementById(id);
     const esc = (s) => (s || "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const toAr = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+    const toAr = (s) => String(s || "").replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
 
-    // تعبئة أيام الشهر (1 إلى 30) بالأرقام العربية
+    // تعبئة قائمة الأيام ١ إلى ٣٠ (للإختيار أو الكتابة)
     for (let d = 1; d <= 30; d++) {
       const o = document.createElement("option");
-      const val = toAr(d);
-      o.value = val;
-      o.textContent = val;
-      if (d === 24) o.selected = true;
-      $("occDay").appendChild(o);
+      o.value = toAr(d);
+      $("hijriDaysList").appendChild(o);
     }
+
+    // تحويل الأرقام فوراً إلى عربية في حقلي اليوم والسنة
+    $("occDay").oninput = (e) => { e.target.value = toAr(e.target.value.replace(/[^\d٠-٩]/g, "")); };
+    $("occYear").oninput = (e) => { e.target.value = toAr(e.target.value.replace(/[^\d٠-٩]/g, "")); };
 
     for (let i = 1; i <= 10; i++) {
       const o = document.createElement("option");
-      o.value = i; o.textContent = i + " حقول";
+      o.value = i; o.textContent = toAr(i) + " حقول";
       $("countSel").appendChild(o);
     }
 
@@ -740,12 +841,12 @@
     };
 
     function occasionLine() {
-      return `${state.occType} ${state.occWeekday} ${state.occDay} ${state.occMonth} ${state.occYear} هـ`;
+      return `${state.occType} ${state.occWeekday} ${toAr(state.occDay)} ${state.occMonth} ${toAr(state.occYear)}`;
     }
 
     function updateDate() {
       $("dateTxt").innerHTML = state.showDate
-        ? `بسمه تعالى | <span class="hijri-pill">${esc(occasionLine())}</span>`
+        ? `باسمه تعالى | <span class="hijri-pill">${esc(occasionLine())}</span>`
         : "التاريخ مخفي";
     }
 
@@ -765,22 +866,24 @@
         card.className = "poem-card";
         card.innerHTML = `
           <div class="poem-meta">
-            <span>القصيدة ${i + 1} (حقل ${i + 1})</span>
+            <span>القصيدة ${toAr(i + 1)} (حقل ${toAr(i + 1)})</span>
             <div style="display:flex;gap:5px;align-items:center;">
               <select class="style-sel" data-style="${i}" style="padding:3px 6px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:12px;background:#fff;">
-                <option value="vertical" ${p.style === "vertical" ? "selected" : ""}>عمودي</option>
                 <option value="staggered" ${p.style === "staggered" ? "selected" : ""}>متدرج</option>
+                <option value="vertical" ${p.style === "vertical" ? "selected" : ""}>عمودي</option>
                 <option value="abudhiya" ${p.style === "abudhiya" ? "selected" : ""}>أبوذية</option>
               </select>
-              <button class="btn" data-e="${i}">تعديل</button>
-              <button class="btn del" data-d="${i}">حذف</button>
+              <button class="btn" data-e="${i}" type="button">تعديل</button>
+              <button class="btn del" data-d="${i}" type="button">حذف</button>
             </div>
           </div>
-          <div class="${p.text ? "poem-text" : "poem-empty"}">${p.text ? esc(p.text) : "اضغط تعديل لإضافة القصيدة..."}</div>
+          <textarea class="poem-quick" data-q="${i}" placeholder="اضغط هنا والصق القصيدة مباشرة أو اكتبها...">${esc(p.text)}</textarea>
         `;
         wrap.appendChild(card);
       }
+
       wrap.querySelectorAll("[data-style]").forEach((s) => s.onchange = () => { list[+s.dataset.style].style = s.value; });
+      wrap.querySelectorAll("[data-q]").forEach((t) => t.oninput = () => { list[+t.dataset.q].text = t.value; });
       wrap.querySelectorAll("[data-e]").forEach((b) => b.onclick = () => openEdit(+b.dataset.e));
       wrap.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { list[+b.dataset.d].text = ""; render(); });
     }
@@ -793,50 +896,53 @@
       $("editModal").classList.add("open");
     }
 
-    // أزرار بيانات المناسبة
+    // بيانات المناسبة
     $("openOccasionBtn").onclick = () => {
       $("occType").value = state.occType;
       $("occWeekday").value = state.occWeekday;
-      $("occDay").value = state.occDay;
+      $("occDay").value = toAr(state.occDay);
       $("occMonth").value = state.occMonth;
-      $("occYear").value = state.occYear;
+      $("occYear").value = toAr(state.occYear);
       $("occasionModal").classList.add("open");
     };
     $("closeOccasion").onclick = () => $("occasionModal").classList.remove("open");
     $("saveOccasion").onclick = () => {
       state.occType = $("occType").value;
       state.occWeekday = $("occWeekday").value;
-      state.occDay = $("occDay").value;
+      state.occDay = toAr($("occDay").value.trim() || "٢٤");
       state.occMonth = $("occMonth").value;
-      state.occYear = $("occYear").value.trim() || "١٤٤٨";
+      state.occYear = toAr($("occYear").value.trim() || "١٤٤٨");
       $("occasionModal").classList.remove("open");
       updateDate();
     };
 
-    // أزرار الإعدادات
+    // الإعدادات
     $("openSettingsBtn").onclick = () => {
       $("paperSize").value = state.paperSize;
       $("fontFam").value = state.fontFam;
       $("fontSz").value = state.fontSz;
       $("gapPt").value = state.gapPt;
       $("marginCm").value = state.marginCm;
-      $("sepTop").value = state.sep;
+      $("showPageTag").checked = state.showPageTag;
+      document.querySelectorAll("input[name='sepType']").forEach((r) => r.checked = (r.value === state.sep));
       $("settingsModal").classList.add("open");
     };
     $("closeSettings").onclick = () => $("settingsModal").classList.remove("open");
     $("saveSettings").onclick = () => {
       state.paperSize = $("paperSize").value;
       state.fontFam = $("fontFam").value;
-      state.fontSz = +$("fontSz").value || 32;
-      state.gapPt = +$("gapPt").value || 0;
-      state.marginCm = +$("marginCm").value || 0.5;
-      state.sep = $("sepTop").value;
+      state.fontSz = +$("fontSz").value || 28;
+      state.gapPt = +$("gapPt").value || 6;
+      state.marginCm = +$("marginCm").value || 0.7;
+      state.showPageTag = $("showPageTag").checked;
+      const checked = document.querySelector("input[name='sepType']:checked");
+      state.sep = checked ? checked.value : "dots";
       $("settingsModal").classList.remove("open");
     };
 
     $("addBtn").onclick = () => {
-      if (state.tab === "intro" && state.introCount < 10) { state.introCount++; render(); openEdit(state.introCount - 1); }
-      else if (state.tab === "outro" && state.outroCount < 10) { state.outroCount++; render(); openEdit(state.outroCount - 1); }
+      if (state.tab === "intro" && state.introCount < 10) { state.introCount++; render(); }
+      else if (state.tab === "outro" && state.outroCount < 10) { state.outroCount++; render(); }
     };
     $("cancelEdit").onclick = () => $("editModal").classList.remove("open");
     $("clearEdit").onclick = () => $("editText").value = "";
@@ -846,41 +952,130 @@
       $("editModal").classList.remove("open"); render();
     };
 
-    function buildDoc() {
-      const isIntro = state.tab !== "outro";
-      const items = (isIntro ? state.intro : state.outro).slice(0, isIntro ? state.introCount : state.outroCount).filter((x) => x.text.trim());
-      const sep = state.sep === "orn" ? "<div style='text-align:center;margin:10px 0;'>✦ ❖ ✦</div>" : state.sep === "line" ? "<hr/>" : "";
-      let html = state.showDate
-        ? `<div style="text-align:center;font-weight:700;">بسمه تعالى</div><div style="text-align:center;margin-bottom:14px;">${esc(occasionLine())}</div>`
-        : "";
-      items.forEach((p, idx) => {
-        p.text.split("\n").map((l) => l.trim()).filter(Boolean).forEach((l) => {
-          if (p.style === "vertical") {
-            const [a, b] = l.split("*");
-            html += `<div class="verse" style="margin-bottom:${state.gapPt}pt;"><span>${esc((a||"").trim())}</span><span>***</span><span>${esc((b||"").trim())}</span></div>`;
-          } else if (p.style === "staggered") {
-            const [a, b] = l.split("*");
-            html += `<div style="margin-bottom:${state.gapPt}pt;"><div>${esc((a||"").trim())}</div>${b ? `<div class="stagger-2">${esc(b.trim())}</div>` : ""}</div>`;
-          } else {
-            html += `<div class="abudhiya" style="margin-bottom:${state.gapPt}pt;">${esc(l)}</div>`;
-          }
-        });
-        if (idx < items.length - 1) html += sep;
+    // اكتشاف الفواصل الداخلية في النص الخام
+    function isRawSeparator(line) {
+      const s = line.trim();
+      if (!s) return false;
+      return /^[•·.\-_=~*★✦❖◆◇—–\s]+$/.test(s) && s.length >= 2;
+    }
+
+    function internalSepHTML() {
+      if (state.sep === "none") return "";
+      if (state.sep === "line") return `<div class="double-line"></div>`;
+      if (state.sep === "dots") return `<div class="dots-line">••••••••••••••••••••••••</div>`;
+      if (state.sep === "orn") return `<div class="orn-line">❖</div>`;
+      if (state.sep === "stars") return `<div class="stars-line">★ ★ ★</div>`;
+      return "";
+    }
+
+    function formatPoemHTML(poem) {
+      const rawLines = poem.text.split("\n").map((l) => l.replace(/\s+/g, " ").trim());
+      // تقسيم القصيدة إلى مقاطع إذا وُجد فاصل داخلي
+      const segments = [[]];
+      rawLines.forEach((line) => {
+        if (!line) return;
+        if (isRawSeparator(line)) {
+          if (segments[segments.length - 1].length) segments.push([]);
+        } else {
+          segments[segments.length - 1].push(line);
+        }
       });
-      return html || "<p style='text-align:center;color:#777;'>لا توجد قصائد</p>";
+
+      const sepHTML = internalSepHTML();
+      const blocks = segments.filter((seg) => seg.length).map((lines) => {
+        if (poem.style === "abudhiya") {
+          const bodyLines = lines.slice(0, -1).map((l) => `<div>${esc(l)}</div>`).join("");
+          const lockLine = lines.length ? `<div class="abudhiya-lock">${esc(lines[lines.length - 1])}</div>` : "";
+          return `<div class="abudhiya-block">${bodyLines}${lockLine}</div>`;
+        }
+
+        if (poem.style === "vertical") {
+          let out = "";
+          let i = 0;
+          while (i < lines.length) {
+            if (lines[i].includes("*")) {
+              const [a, b] = lines[i].split("*");
+              out += `<div class="vertical-row" style="margin-bottom:${state.gapPt}pt;"><span>${esc((a||"").trim())}</span><span>${esc((b||"").trim())}</span></div>`;
+              i++;
+            } else {
+              const a = lines[i];
+              const b = lines[i + 1] || "";
+              out += `<div class="vertical-row" style="margin-bottom:${state.gapPt}pt;"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+              i += 2;
+            }
+          }
+          return out;
+        }
+
+        // المتدرج (الافتراضي): شطر يمين وشطر مزاح يسار
+        let out = "";
+        let i = 0;
+        while (i < lines.length) {
+          if (lines[i].includes("*")) {
+            const [a, b] = lines[i].split("*");
+            out += `<div class="stagger-pair" style="margin-bottom:${state.gapPt}pt;"><div class="stagger-1">${esc((a||"").trim())}</div>${b ? `<div class="stagger-2">${esc(b.trim())}</div>` : ""}</div>`;
+            i++;
+          } else {
+            const a = lines[i];
+            const b = lines[i + 1] || "";
+            out += `<div class="stagger-pair" style="margin-bottom:${state.gapPt}pt;"><div class="stagger-1">${esc(a)}</div>${b ? `<div class="stagger-2">${esc(b)}</div>` : ""}</div>`;
+            i += 2;
+          }
+        }
+        return out;
+      });
+
+      return blocks.join(sepHTML);
+    }
+
+    function buildSectionHTML(items, pageNum, tagChar) {
+      const badge = state.showPageTag ? `${toAr(pageNum)} ${tagChar}` : `${toAr(pageNum)}`;
+      const header = state.showDate
+        ? `<div class="doc-basmalah">باسمه تعالى</div><div class="doc-date">${esc(occasionLine())}</div>`
+        : "";
+      const body = items.length
+        ? items.map((p) => formatPoemHTML(p)).join(`<div class="double-line"></div>`)
+        : `<p style="text-align:center;color:#777;">لا توجد قصائد في هذا القسم</p>`;
+
+      return `<div class="sheet" contenteditable="true" style="font-family:${state.fontFam};font-size:${state.fontSz}px;padding:${state.marginCm}cm;">
+        <div class="page-badge">${badge}</div>
+        ${header}
+        ${body}
+      </div>`;
+    }
+
+    function buildFullPreviewHTML() {
+      const introItems = state.intro.slice(0, state.introCount).filter((x) => x.text.trim());
+      const outroItems = state.outro.slice(0, state.outroCount).filter((x) => x.text.trim());
+      let html = "";
+      let page = 1;
+      if (introItems.length || !outroItems.length) {
+        html += buildSectionHTML(introItems, page++, "م");
+      }
+      if (outroItems.length) {
+        html += `<div class="page-break"></div>` + buildSectionHTML(outroItems, 1, "خ");
+      }
+      return html;
     }
 
     function openPreview() {
-      const sh = $("sheet");
-      sh.style.fontFamily = state.fontFam;
-      sh.style.fontSize = state.fontSz + "px";
-      sh.style.padding = state.marginCm + "cm";
-      sh.innerHTML = buildDoc();
+      $("previewPages").innerHTML = buildFullPreviewHTML();
       $("previewModal").classList.add("open");
     }
 
     function exportWord(content) {
-      const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar"><head><meta charset="utf-8"><style>body{font-family:${state.fontFam};font-size:${state.fontSz}px;color:#000;}</style></head><body>${content}</body></html>`;
+      const doc = `<html xmlns:w="urn:schemas-microsoft-com:office:word" dir="rtl" lang="ar">
+        <head><meta charset="utf-8"><style>
+          body{font-family:${state.fontFam};font-size:${state.fontSz}px;color:#000;direction:rtl;}
+          .double-line{border-top:3.5px solid #111;border-bottom:1px solid #111;height:7px;margin:10px auto;}
+          .stagger-1{text-align:right;}
+          .stagger-2{text-align:left;}
+          .vertical-row{display:flex;justify-content:space-between;gap:24px;}
+          .abudhiya-block{text-align:center;font-size:24px;}
+          .page-break{page-break-before:always;}
+          .doc-basmalah,.doc-date{text-align:center;}
+        </style></head>
+        <body>${content}</body></html>`;
       const blob = new Blob(["\ufeff", doc], { type: "application/msword" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -904,8 +1099,8 @@
 
     $("prevBtn").onclick = openPreview;
     $("closePrev").onclick = () => $("previewModal").classList.remove("open");
-    $("wordBtn").onclick = () => exportWord(buildDoc());
-    $("wordPrev").onclick = () => exportWord($("sheet").innerHTML);
+    $("wordBtn").onclick = () => exportWord(buildFullPreviewHTML());
+    $("wordPrev").onclick = () => exportWord($("previewPages").innerHTML);
     $("pdfBtn").onclick = () => { openPreview(); setTimeout(() => window.print(), 200); };
     $("printPrev").onclick = () => window.print();
   </script>
